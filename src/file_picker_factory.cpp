@@ -7,6 +7,11 @@
 std::unique_ptr<FilePicker> FilePickerFactory::createFilePicker() {
     return std::unique_ptr<FilePicker>(new CocoaFilePicker());
 }
+#elif defined(FILEPICKER_USE_WIN32)
+#include "file_picker_win32.h"
+std::unique_ptr<FilePicker> FilePickerFactory::createFilePicker() {
+    return std::unique_ptr<FilePicker>(new Win32FilePicker());
+}
 #elif defined(FILEPICKER_USE_ZENITY)
 #include "file_picker_zenity.h"
 std::unique_ptr<FilePicker> FilePickerFactory::createFilePicker() {
